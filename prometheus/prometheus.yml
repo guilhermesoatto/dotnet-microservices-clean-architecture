@@ -1,0 +1,38 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Identity API
+  - job_name: 'identity-api'
+    static_configs:
+      - targets: ['host.docker.internal:5001']
+    metrics_path: '/metrics'
+
+  # Property API
+  - job_name: 'property-api'
+    static_configs:
+      - targets: ['host.docker.internal:5002']
+    metrics_path: '/metrics'
+
+  # Telemetry API
+  - job_name: 'telemetry-api'
+    static_configs:
+      - targets: ['host.docker.internal:5003']
+    metrics_path: '/metrics'
+
+  # Analysis Worker
+  - job_name: 'analysis-worker'
+    static_configs:
+      - targets: ['host.docker.internal:5004']
+    metrics_path: '/metrics'
+
+  # RabbitMQ
+  - job_name: 'rabbitmq'
+    static_configs:
+      - targets: ['rabbitmq:15692']
+
+  # PostgreSQL
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres:9187']

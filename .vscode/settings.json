@@ -1,0 +1,24 @@
+{
+  "solution": {
+    "path": "Microservices.sln",
+    "projects": [
+      "src/Services/Identity/Identity.Domain",
+      "src/Services/Identity/Identity.Application",
+      "src/Services/Identity/Identity.Infrastructure",
+      "src/Services/Identity/Identity.API",
+      "src/Services/Property/Property.Domain",
+      "src/Services/Property/Property.Application",
+      "src/Services/Property/Property.Infrastructure",
+      "src/Services/Property/Property.API",
+      "src/Services/Telemetry/Telemetry.Domain",
+      "src/Services/Telemetry/Telemetry.Application",
+      "src/Services/Telemetry/Telemetry.Infrastructure",
+      "src/Services/Telemetry/Telemetry.API",
+      "src/Services/Analysis/Analysis.Domain",
+      "src/Services/Analysis/Analysis.Application",
+      "src/Services/Analysis/Analysis.Infrastructure",
+      "src/Services/Analysis/Analysis.Worker",
+      "src/Shared/Shared.Common"
+    ]
+  }
+}

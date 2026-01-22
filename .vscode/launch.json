@@ -1,0 +1,78 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Identity.API",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-identity-api",
+      "program": "${workspaceFolder}/src/Services/Identity/Identity.API/bin/Debug/net8.0/Identity.API.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/Services/Identity/Identity.API",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5001"
+      }
+    },
+    {
+      "name": "Property.API",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-property-api",
+      "program": "${workspaceFolder}/src/Services/Property/Property.API/bin/Debug/net8.0/Property.API.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/Services/Property/Property.API",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5002"
+      }
+    },
+    {
+      "name": "Telemetry.API",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-telemetry-api",
+      "program": "${workspaceFolder}/src/Services/Telemetry/Telemetry.API/bin/Debug/net8.0/Telemetry.API.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/Services/Telemetry/Telemetry.API",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5003"
+      }
+    },
+    {
+      "name": "Analysis.Worker",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-analysis-worker",
+      "program": "${workspaceFolder}/src/Services/Analysis/Analysis.Worker/bin/Debug/net8.0/Analysis.Worker.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/Services/Analysis/Analysis.Worker",
+      "stopAtEntry": false,
+      "env": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "All Services",
+      "configurations": ["Identity.API", "Property.API", "Telemetry.API", "Analysis.Worker"]
+    }
+  ]
+}
